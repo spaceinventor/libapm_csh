@@ -12,12 +12,6 @@
 #include <param/param_list.h>
 #include <vmem/vmem.h>
 #include <vmem/vmem_ram.h>
-__attribute__((no_reorder))
-static param_t param_size_set0;
-__attribute__((no_reorder))
-static param_t param_size_set1;
-#define PARAM_STORAGE_SIZE ((intptr_t) &param_size_set1 - (intptr_t) &param_size_set0)
-
 #endif
 
 #ifdef APM_HAVE_SLASH
@@ -87,7 +81,7 @@ int libmain(void) {
     /* Check if we have parameter section defined */
     if (&__start_param != &__stop_param) {
 
-        for (intptr_t param_runner = (intptr_t)&__start_param; param_runner < (intptr_t)&__stop_param; param_runner += PARAM_STORAGE_SIZE) {
+        for (param_t *param_runner = &__start_param; param_runner < &__stop_param; param_runner++) {
             param_t * param = (param_t *)param_runner;
             param_t * existing_param;
             if ((existing_param = param_list_find_id(*(param->node), param->id)) != NULL) {
