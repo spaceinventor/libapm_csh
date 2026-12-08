@@ -96,6 +96,14 @@ int known_hosts_get_node(const char * find_name);
 int get_host_by_addr_or_name(void *res_ptr, const char *arg);
 
 /**
+ * @brief Get a list of nodes from a string containing either names to lookup in the "known hosts" list or decimal numbers, separated by commas
+ * @param nodes_str string containing either decimal numbers or names to lookup, separated by commas
+ * @param nodes pointer to a valid integer pointer that will be allocated and filled with the resulting list of CSP addresses. The caller is responsible for freeing this memory.
+ * @return number of nodes found and filled into the "nodes" array. 0 if no nodes were found
+ */
+int get_hosts_by_addr_or_name(char *nodes_str, int **nodes);
+
+/**
  * @brief a slash tab-completion function that can complete CSP node names based on the known host list
  * 
  * You can use this function as the "completer" parameter of the slash_cmd_*  macros
